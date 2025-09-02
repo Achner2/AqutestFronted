@@ -1,0 +1,106 @@
+<div class="flex flex-col lg:flex-row w-[95%] md:w-[99%] lg:w-[90%] xl:w-[99%] mx-auto gap-1">
+  <div class="w-full lg:w-1/2 xl:w-1/6 shadow-xl border border-white rounded-lg overflow-hidden h-52">
+    <div class="px-1 py-1 flex items-center justify-between">
+      <div class="flex items-center">
+        <span class="w-1 h-1 bg-purple-500 mr-2 rounded-full"></span>
+        <h4 class="text-xs font-medium text-gray-700">Medición {{ sensorName }}</h4>
+      </div>
+      <button (click)="openModal()" class="bg-slate-100 p-[3px] shadow-inner text-white rounded hover:bg-slate-200 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v18h18V3H3zm4 14v-4m4 6v-10m4 8v-6" />
+        </svg>
+
+        
+      </button>
+      
+      
+      <div *ngIf="showNotification" class="flex items-center ml-1">
+        <div class="relative">
+          <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full animate-ping"
+            [ngClass]="{'bg-red-500': isAlertState(), 'bg-blue-500': !isAlertState()}"></span>
+
+          <span class="flex items-center justify-center text-xs font-bold px-2 py-1 rounded-full animate-pulse"
+            [ngClass]="{
+                  'bg-red-100 text-red-600': isAlertState(),
+                  'bg-blue-100 text-blue-600': !isAlertState()
+                }">
+            {{ isAlertState() ? 'Alerta' : 'Nuevo' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white flex flex-col mt-6 p-3">
+      <div class="space-y-2">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+              </path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-gray-700">Valor:</span>
+          <span class="text-xs font-semibold text-gray-900 ml-1" [ngClass]="{
+                  'text-red-600 font-bold': showNotification && isAlertState(),
+                  'text-blue-600 font-bold': showNotification && !isAlertState()
+                }">
+            {{ valorTexto }} {{ unit }}
+          </span>
+          <span *ngIf="showNotification" class="ml-2 text-xs font-bold animate-pulse" [ngClass]="{
+                  'text-red-500': isAlertState(),
+                  'text-blue-500': !isAlertState()
+                }">
+            {{ isAlertState() ? '¡Alerta!' : '¡Actual!' }}
+          </span>
+        </div>
+        <div class="flex items-center">
+          <div class="flex-shrink-0 w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center mr-2">
+            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+              </path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-gray-700">Estado:</span>
+          <span class="text-xs font-semibold ml-1" [ngClass]="{
+                  'text-red-600 font-bold': showNotification && isAlertState(),
+                  'text-blue-600 font-bold': showNotification && !isAlertState()
+                }">
+            {{ currentStatus }}
+          </span>
+        </div>
+        <div class="flex items-center">
+          <div class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center mr-2">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <span class="text-xs font-medium text-gray-700">Última:</span>
+          <span class="text-xs font-semibold text-gray-900 ml-1" [ngClass]="{
+                  'text-red-600 font-bold animate-pulse': showNotification && isAlertState(),
+                  'text-blue-600 font-bold animate-pulse': showNotification && !isAlertState()
+                }">
+            {{ lastUpdate }}
+          </span>
+        </div>
+      </div>
+    </div>
+  
+    <app-data-table *ngIf="isModalOpen" [isOpen]="isModalOpen" [serial]="serialNumber" [direction]="componentAddres"
+      [channel]="componentChanne" (close)="closeModal()"></app-data-table>
+  </div>
+  <div class="w-full lg:w-3/4 xl:w-5/6 flex flex-col md:grid md:grid-cols-2">
+    <div class="w-full flex items-center justify-center p-2 md:p-4 shadow-xl border border-white rounded-lg h-52">
+      <div id="linear-gauge" class="w-full h-32 md:h-32 p-2 relative">
+        <div class="absolute inset-0 flex items-center justify-center"></div>
+      </div>
+    </div>
+    <div class="w-full">
+      <app-linear-chart-higcharts [deviceSerial]="serialNumber" [componentAddress]="componentAddres"
+        [componentChannel]="componentChanne" [componentsNumber]="componentsNumber" class="w-full h-full block">
+      </app-linear-chart-higcharts>
+    </div>
+  </div>
+</div>

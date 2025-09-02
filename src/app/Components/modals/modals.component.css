@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Todhri&family=Poetsen+One&display=swap');
+
+
+.open-modal-btn {
+  width: 50%;
+  align-items: center;
+  padding: 12px 24px;
+  background: linear-gradient(45deg, #bbc0c0, #404349);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(107, 116, 131, 0.3);
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.open-modal-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(235, 233, 233, 0.329);
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+.open-modal-btn:hover::before {
+  left: 0;
+}
+
+.open-modal-btn:hover {
+  color: black;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(59, 63, 70, 0.4);
+}
+
+
+.fontGood{
+  font-family: "Poetsen One", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Overlay del modal */
+.modal-overlay {
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(93, 115, 129, 0.5);
+  transition: all 0.3s ease-in-out;
+  padding: 10px;
+}
+
+.modal-content {
+  background: white;
+  width: 85%; 
+  max-width: 1500px; 
+  height: auto;
+  max-height: 95%;
+  padding: 0; 
+  position: relative;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+/* Botón de cierre */
+.close-modal-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  font-size: 24px; /* Aumentamos el tamaño del botón de cierre */
+}
+
+.escritura {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 4s ease-in-out infinite alternate;
+}
+
+@keyframes typing {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 90%;
+  }
+}
+
+
+
+
+
+/* Media Query para pantallas pequeñas */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%; /* El modal ocupará el 90% del ancho en pantallas pequeñas */
+    height: auto;
+    max-height: 85%; /* Mejor ajuste en altura */
+    padding: 30px; /* Padding más grande */
+  }
+
+  .open-modal-btn {
+    font-size: 16px; /* Reduce el tamaño del texto en pantallas pequeñas */
+    padding: 12px 24px;
+  }
+
+  .close-modal-btn {
+    font-size: 22px; /* Ajusta el tamaño del icono del botón de cierre */
+  }
+}
+
+/* Media Query para pantallas muy pequeñas (celulares) */
+@media (max-width: 480px) {
+  .modal-content {
+    width: 95%; /* En pantallas muy pequeñas, el modal ocupará el 95% del ancho */
+    height: auto;
+    max-height: 80%;
+    padding: 25px; /* Padding ajustado */
+  }
+
+  .open-modal-btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .close-modal-btn {
+    font-size: 20px;
+  }
+
+  
+}

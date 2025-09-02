@@ -1,0 +1,280 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<div class="app-container">
+  <header class="header w-full shadow-sm">
+    <div class="header-container container mx-auto px-2 flex items-center justify-between">
+      <div class="header-left flex items-center space-x-3">
+        <button (click)="toggleSidebar()" class="menu-button focus:outline-none md:hidden justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="menu-icon h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button (click)="toggleSidebarExpanded()" 
+        [ngClass]="{ 'active': isSidebarExpanded }"
+        class="toggle-sidebar-button hidden md:block justify-start focus:outline-none text-gray-600 hover:text-blue-800"
+        id="menuContainer">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" class="menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path class="hamburger-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    <path class="x-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+</button>
+        
+        <img class="logo h-8 md:h-10" src="../../../assets/AqtestLogofinal.png" alt="Aqutest Logo">
+      </div>
+             
+      <div class="header-right flex items-center space-x-4">
+        <app-notification></app-notification>
+        <img class="logo2 hidden md:block h-8" src="https://excelec.com/wp-content/uploads/2021/06/cropped-excelec_logo.png" alt="Excelec Logo">
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen, 'sidebar-closed': !isSidebarOpen, 'sidebar-expanded': isSidebarExpanded}">
+    <div class="sidebar-content">
+      <nav class="sidebar-nav">
+        <a routerLink="/dashboard" class="nav-item text-lg" routerLinkActive="active" >
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9.5L12 2L21 9.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 21V15C9 14.4477 9.44772 14 10 14H14C14.5523 14 15 14.4477 15 15V21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Inicio</span>
+        </a>
+        
+        <a routerLink="/alerts" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="4" r="3" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Alertas</span>
+        </a>
+        
+        <a routerLink="/metrics" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 21H3V3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 14L12 9L16 13L21 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12V8H17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Métricas</span>
+        </a>
+        
+        <a routerLink="/login" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 17L21 12L16 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12H9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Salir</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+
+
+
+
+
+ <main class="main-content contentDs" [ngClass]="{'main-content-expanded': isSidebarExpanded && isSidebarOpen}">
+  <div class="container mx-auto p-32 py-5">
+    <div class="container mx-auto py-8 px-4 sm:px-6 lg:px-8 bg-table rounded-xl shadow-2xl max-w-7xl">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight">Sistema de Alertas</h2>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-start sm:justify-end items-center">
+          <button (click)="exportarExcel()" 
+                  class="btn btn-success px-2 px-md-3 py-1 rounded-pill shadow-sm btn-export" 
+                  title="Exportar Excel"
+                  [disabled]="isLoading">
+            <i class="fas fa-file-excel me-1"></i><span class="d-none d-sm-inline">Excel</span>
+          </button>
+          <button (click)="exportarPDF()" 
+                  class="btn btn-danger px-2 px-md-3 py-1 rounded-pill shadow-sm btn-export" 
+                  title="Exportar PDF"
+                  [disabled]="isLoading">
+            <i class="fas fa-file-pdf me-1"></i><span class="d-none d-sm-inline">PDF</span>
+          </button>
+          <button (click)="imprimir()" 
+                  class="btn btn-secondary px-2 px-md-3 py-1 rounded-pill shadow-sm btn-export" 
+                  title="Imprimir"
+                  [disabled]="isLoading">
+            <i class="fas fa-print me-1"></i><span class="d-none d-sm-inline">Imprimir</span>
+          </button>
+          
+          <button (click)="toggleFilters()"
+            class="flex items-center gap-1.5 px-4 py-2 rounded-md bg-white border border-blue-200 text-blue-600 font-medium text-sm shadow-sm hover:bg-blue-50 hover:border-blue-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50">
+            <span *ngIf="showFilters" class="w-4 h-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+            </span>
+            <span *ngIf="!showFilters" class="w-4 h-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+            {{ showFilters ? 'Ocultar filtros' : 'Mostrar filtros' }}
+          </button>
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <div class="flex items-center">
+          
+          <div *ngIf="isLoading && !serverSide" class="ml-4">
+            <div class="flex items-center">
+              <div class="w-48 bg-gray-200 rounded-full h-2.5 mr-2">
+                <div class="bg-blue-600 h-2.5 rounded-full" [style.width.%]="loadingProgress"></div>
+              </div>
+              <span class="text-sm text-gray-600">{{ loadingProgress }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div *ngIf="showFilters" class="filter-controls transition-all duration-300">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Serial del Equipo</label>
+            <div class="relative">
+              <input type="text" placeholder="Buscar equipo..." [(ngModel)]="searchTerm" (input)="filterEquipments()"
+                (focus)="showDropdown = true"
+                class="w-full px-4 py-2 border border-blue-100 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-blue-600 font-medium text-sm"
+                [disabled]="isLoadingEquipments">
+              <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                <svg class="h-4 w-4 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                  fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                    clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div *ngIf="isLoadingEquipments" class="absolute inset-y-0 right-8 flex items-center">
+                <div class="animate-spin h-4 w-4 border-2 border-blue-500 rounded-full border-t-transparent"></div>
+              </div>
+            </div>
+            <div *ngIf="showDropdown && filteredEquipments.length > 0"
+              class="absolute z-10 mt-1 w-full sm:w-auto bg-white shadow-lg max-h-64 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto">
+              <div class="cursor-pointer hover:bg-blue-50 px-4 py-2 text-sm text-gray-700"
+                (click)="selectEquipment(null)">
+                Todos los equipos
+              </div>
+              <div *ngFor="let serial of filteredEquipments"
+                class="cursor-pointer hover:bg-blue-50 px-4 py-2 text-sm text-gray-700"
+                (click)="selectEquipment(serial)">
+                {{ serial }}
+              </div>
+            </div>
+            <div *ngIf="showDropdown && searchTerm && filteredEquipments.length === 0 && !isLoadingEquipments"
+              class="absolute z-10 mt-1 w-full sm:w-auto bg-white shadow-lg rounded-md py-2 px-4 text-sm text-gray-500 ring-1 ring-black ring-opacity-5">
+              No se encontraron equipos
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Fecha inicio</label>
+            <input type="date" [(ngModel)]="filters.dateMeasurementComponentStart"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Fecha fin</label>
+            <input type="date" [(ngModel)]="filters.dateMeasurementComponentEnd"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Valor mínimo</label>
+            <input type="number" [(ngModel)]="filters.measurementValueStart"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Valor máximo</label>
+            <input type="number" [(ngModel)]="filters.measurementValueEnd"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div class="form-group">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Código de Alerta</label>
+            <select [(ngModel)]="filters.alertCode"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+              <option [ngValue]="null">Todos</option>
+              <option value="03">Bajo</option>
+              <option value="04">Bajo-Bajo</option>
+              <option value="02">Alto</option>
+              <option value="01">Alto-Alto</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Columnas visibles</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <div *ngFor="let column of availableColumns" class="flex items-center">
+              <input type="checkbox" [id]="'col-' + column.value" [checked]="isColumnVisible(column.value)"
+                (change)="toggleColumn(column.value)"
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label [for]="'col-' + column.value" class="ml-2 block text-sm text-gray-700">
+                {{ column.name }}
+              </label>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 mb-4">
+            <div class="flex items-center">
+              <input type="checkbox" id="includeAllAlerts" [(ngModel)]="filters.includeAllAlerts"
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="includeAllAlerts" class="ml-2 block text-sm text-gray-700">
+                Incluir todas las alertas
+              </label>
+            </div>
+            <div class="flex items-center">
+              <input type="checkbox" id="excludeAlertCode00" [(ngModel)]="filters.excludeAlertCode00"
+                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="excludeAlertCode00" class="ml-2 block text-sm text-gray-700">
+                Excluir alertas normales (código 00)
+              </label>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button (click)="aplicarFiltros()"
+              class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Aplicar filtros
+            </button>
+            <button (click)="limpiarFiltros()"
+              class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Indicador de carga para modo paginado -->
+      <div *ngIf="isLoading && serverSide" class="flex justify-center items-center py-8">
+        <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500"></div>
+        <span class="ml-3">Cargando datos...</span>
+      </div>
+      
+      <!-- Indicador de progreso para carga completa -->
+      <div *ngIf="isLoading && !serverSide" class="flex justify-center items-center py-8">
+        <div class="w-full max-w-md">
+          <div class="flex items-center justify-between mb-1">
+            <div class="text-sm font-medium text-blue-700">Cargando datos completos</div>
+            <div class="text-sm font-medium text-blue-700">{{ loadingProgress }}%</div>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2.5">
+            <div class="bg-blue-600 h-2.5 rounded-full" [style.width.%]="loadingProgress"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="overflow-x-auto overflow-hidden rounded-xl shadow-md bg-white border border-gray-200">
+        <table #dataTableElement class="display w-full" style="width:100%">
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+</div>

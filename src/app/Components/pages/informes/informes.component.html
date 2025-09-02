@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe de Métricas</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+  <!-- Botones de exportación -->
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+  <!-- Responsive -->
+  <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @media (max-width: 768px) {
+      .action-buttons .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+      }
+      h2.fw-bold {
+        font-size: 1.5rem;
+      }
+      h3.fs-4 {
+        font-size: 1.25rem !important;
+      }
+      .dropdown-container {
+        flex-direction: column;
+        width: 100%;
+      }
+      .dropdown-container > div {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+      }
+      select, button.dropdown-toggle {
+        width: 100% !important;
+      }
+    }
+    /* Eliminar overflow-x y ajustes de DataTables */
+    .dataTables_wrapper {
+      width: 100%;
+      overflow-x: visible !important;
+    }
+    /* Forzar modo responsive sin scroll horizontal */
+    .dataTable {
+      width: 100% !important;
+    }
+    /* Ajustes para la paginación */
+    .dataTables_paginate {
+      width: 100%;
+      text-align: center !important;
+      margin-top: 10px !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+    }
+    .paginate_button {
+      padding: 0.3rem 0.6rem !important;
+      margin: 0 2px 5px 2px !important;
+    }
+    /* En dispositivos muy pequeños */
+    @media (max-width: 576px) {
+      .dataTables_paginate .paginate_button {
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+      }
+      .dataTables_info {
+        text-align: center !important;
+        width: 100% !important;
+        margin-bottom: 8px !important;
+        font-size: 0.8rem !important;
+      }
+      /* Ajustar botones de navegación */
+      .dataTables_paginate .previous,
+      .dataTables_paginate .next {
+        padding: 0.25rem 0.4rem !important;
+      }
+      /* Reducir el número de botones de página mostrados */
+      .dataTables_paginate .paginate_button:not(.previous):not(.next):not(.current) {
+        display: none !important;
+      }
+      .dataTables_paginate .ellipsis {
+        display: inline-block !important;
+      }
+    }
+    /* Mostrar menos botones de página en pantallas medianas */
+    @media (max-width: 768px) {
+      .dataTables_length,
+      .dataTables_filter {
+        text-align: center !important;
+        width: 100% !important;
+        margin-bottom: 10px !important;
+      }
+    }
+    /* Ajustes para información de registros */
+    .dataTables_info {
+      width: 100%;
+      text-align: center;
+      margin-top: 5px;
+    }
+    /* Mejorar el aspecto de los detalles responsivos */
+    table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before,
+    table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control:before {
+      background-color: #0D6EFD;
+    }
+    /* Ajustes para el dashboard */
+    .dashboard-card {
+      height: auto;
+      min-height: 350px;
+    }
+    /* Ajustes para tablas en modo responsivo */
+    .dtr-details {
+      width: 100%;
+    }
+    .dtr-data {
+      word-break: break-word;
+    }
+    /* Encabezado responsive */
+    .dataTables_wrapper .row {
+      width: 100%;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid px-2 px-sm-3">
+    <div class="title-container text-center mb-2 mb-md-3">
+      <h2 class="fw-bold">Informe de Métricas</h2>
+    </div>
+  
+    <main class="main-content">
+      <div class="row">
+        <div class="col-12">
+          <div class="mb-4 mt-3 dropdown-container d-flex flex-wrap gap-2">
+            <!-- Selector de equipos -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <select class="form-select bg-white text-sm border border-gray-300 rounded-pill shadow-sm"
+                id="equipment-select"
+                [(ngModel)]="selectedSerial"
+                (change)="onEquipmentChange()">
+                <option class="text-xs" value="">Seleccione un equipo</option>
+                <option class="text-xs" *ngFor="let equipment of filteredEquipments" [value]="equipment.serial">
+                  {{ equipment.name }} ({{ equipment.serial }})
+                </option>
+              </select>
+            </div>
+  
+            <!-- Selector de componentes -->
+            <div *ngIf="selectedSerial" class="col-12 col-md-6 col-lg-4 position-relative">
+              <button
+                class="form-select bg-white border border-gray-300 rounded-pill d-flex align-items-center justify-content-between shadow-sm"
+                (click)="toggleDropdown()">
+                <span class="text-sm text-gray-700">Componentes</span>
+              </button>
+              <div *ngIf="dropdownOpen" class="position-absolute w-100 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg" style="z-index: 1000;">
+                <div class="max-h-48 overflow-auto p-2">
+                  <label *ngFor="let component of equipmentComponents" class="d-flex align-items-center gap-2 px-3 py-2 text-sm cursor-pointer hover-bg-light rounded-lg">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      [checked]="selectedComponents[mapComponentName(component.name.toLowerCase()) || '']"
+                      (change)="toggleComponentSelection(mapComponentName(component.name.toLowerCase()) || '' )">
+                    <span class="text-dark">{{ component.name }}</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  
+    <!-- Iteración de sensores -->
+    <div *ngFor="let sensor of visibleSensors" class="card shadow-sm border-0 rounded mx-auto mt-2 p-2">
+      
+      <!-- Dashboard del sensor (inicialmente oculto) -->
+      <div *ngIf="sensorDashboards[sensor.id]" class="mb-4">
+        <div class="card dashboard-card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fs-6">{{ getSensorNameByTableId(sensor.id) }}</h5>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <!-- Filtros de fecha -->
+              <div class="date-filter d-flex flex-wrap gap-2 align-items-center me-2">
+                <input 
+                  type="date" 
+                  id="date-start-{{sensor.id}}" 
+                  class="form-control form-control-sm" 
+                  placeholder="Fecha inicial">
+                <input 
+                  type="date" 
+                  id="date-end-{{sensor.id}}" 
+                  class="form-control form-control-sm" 
+                  placeholder="Fecha final">
+                <button 
+                  id="filter-btn-{{sensor.id}}" 
+                  class="btn btn-sm btn-primary"
+                  (click)="applyDateFilter(sensor.id)">
+                  <i class="fas fa-filter me-1"></i>Filtrar
+                </button>
+              </div>
+              <!-- Botón cerrar -->
+              <button class="btn btn-sm btn-light py-0" (click)="toggleDashboard(sensor.id)">
+                <i class="fas fa-times"></i> <span class="d-none d-sm-inline">Cerrar</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Cambiado de canvas a div para Highcharts -->
+            <div [id]="'chart-container-' + sensor.id" style="width: 100%; height: 400px;"></div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Botones de acción -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 my-2 action-buttons">
+        <button (click)="toggleDashboard(sensor.id)" class="btn btn-primary px-2 px-md-3 py-1 rounded-pill shadow-sm" title="Ver Gráfica">
+          <i class="fas fa-chart-line me-1"></i><span class="d-none d-sm-inline">Gráfica</span>
+        </button>
+        <button (click)="exportarExcel(sensor.id)" class="btn btn-success px-2 px-md-3 py-1 rounded-pill shadow-sm" title="Exportar a Excel">
+          <i class="fas fa-file-excel me-1"></i><span class="d-none d-sm-inline">Excel</span>
+        </button>
+        <button (click)="exportarPDF(sensor.id)" class="btn btn-danger px-2 px-md-3 py-1 rounded-pill shadow-sm" title="Exportar a PDF">
+          <i class="fas fa-file-pdf me-1"></i><span class="d-none d-sm-inline">PDF</span>
+        </button>
+        <button (click)="imprimirTabla(sensor.id)" class="btn btn-secondary px-2 px-md-3 py-1 rounded-pill shadow-sm" title="Imprimir">
+          <i class="fas fa-print me-1"></i><span class="d-none d-sm-inline">Imprimir</span>
+        </button>
+      </div>
+  
+      <!-- Tabla del sensor -->
+      <div>
+        <table [id]="sensor.id" class="table table-sm table-hover table-bordered mb-0 display responsive nowrap" width="100%">
+          <thead class="custom-skyblue-header text-center">
+            <tr>
+              <th>Serial</th>
+              <th>Valor</th>
+              <th>Estado</th>
+              <th *ngIf="sensor.name === 'PH' || sensor.name === 'Cloro'">Componente</th>
+              <th *ngIf="sensor.name !== 'PH'">Variable</th>
+              <th>Fecha Medición</th>
+              <th>Fecha Recepción</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+    </div>
+  </div>
+    
+<script>
+  // Script para inicializar DataTables con opciones responsivas mejoradas
+  document.addEventListener('DOMContentLoaded', function() {
+    // Inicialización de DataTables (normalmente esto se manejaría en tu código Angular)
+    if ($.fn.DataTable) {
+      $('table').each(function() {
+        $(this).DataTable({
+          responsive: {
+            details: {
+              type: 'column',
+              target: 'tr'
+            }
+          },
+          columnDefs: [
+            {
+              className: 'control',
+              orderable: false,
+              targets: 0
+            }
+          ],
+          language: {
+            url: "//cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json",
+            paginate: {
+              previous: "«",
+              next: "»"
+            }
+          },
+          dom: 'Bfrtip',
+          buttons: [
+            'copy', 'excel', 'pdf', 'print'
+          ],
+          // Asegurar que no haya scroll horizontal
+          scrollX: false,
+          autoWidth: false,
+          // Ajustes para la paginación
+          pagingType: "simple_numbers",
+          pageLength: 10,
+          // Personalizar el layout
+          layout: {
+            topStart: {
+              buttons: ['copy', 'excel', 'pdf', 'print']
+            },
+            bottomEnd: {
+              info: true,
+              paging: true
+            }
+          }
+        });
+      });
+      // Mover elementos para mejorar el diseño responsive
+      $(".dataTables_wrapper").each(function() {
+        $(this).find(".dataTables_info").appendTo($(this));
+        $(this).find(".dataTables_paginate").appendTo($(this));
+      });
+    }
+  });
+</script>
+</body>
+</html>

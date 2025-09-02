@@ -1,0 +1,81 @@
+<div class="app-container">
+  <header class="header w-full shadow-sm">
+    <div class="header-container container mx-auto px-2 flex items-center justify-between">
+      <div class="header-left flex items-center space-x-3">
+        <button (click)="toggleSidebar()" class="menu-button focus:outline-none md:hidden justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="menu-icon h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button (click)="toggleSidebarExpanded()" 
+        [ngClass]="{ 'active': isSidebarExpanded }"
+        class="toggle-sidebar-button hidden md:block justify-start focus:outline-none text-gray-600 hover:text-blue-800"
+        id="menuContainer">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" class="menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <!-- Hamburguesa -->
+    <path class="hamburger-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    
+    <!-- X -->
+    <path class="x-line" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+</button>
+        
+        <img class="logo h-8 md:h-10" src="../../../assets/AqtestLogofinal.png" alt="Aqutest Logo">
+      </div>
+             
+      <div class="header-right flex items-center space-x-4">
+        <app-notification></app-notification>
+        <img class="logo2 hidden md:block h-8" src="https://excelec.com/wp-content/uploads/2021/06/cropped-excelec_logo.png" alt="Excelec Logo">
+      </div>
+    </div>
+  </header>
+  
+  <aside class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen, 'sidebar-closed': !isSidebarOpen, 'sidebar-expanded': isSidebarExpanded}">
+    <div class="sidebar-content">
+      <nav class="sidebar-nav">
+        <a routerLink="/dashboard" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9.5L12 2L21 9.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 21V15C9 14.4477 9.44772 14 10 14H14C14.5523 14 15 14.4477 15 15V21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Inicio</span>
+        </a>
+        
+        <a routerLink="/alerts" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="4" r="3" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Alertas</span>
+        </a>
+        
+        <a routerLink="/metrics" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 21H3V3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 14L12 9L16 13L21 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12V8H17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Métricas</span>
+        </a>
+        
+        <a routerLink="/login" class="nav-item text-lg" routerLinkActive="active">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 17L21 12L16 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12H9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Salir</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+  
+    <main class="main-content contentDs" [ngClass]="{'main-content-expanded': isSidebarExpanded && isSidebarOpen}">
+      <div class="container mx-auto px-2 py-5">
+    <app-informes></app-informes>
+  </div>
+    </main>
+  </div>
